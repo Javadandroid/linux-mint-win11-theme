@@ -1,0 +1,90 @@
+/* ===================================================================
+ * Windows 11 Acrylic & Mica Theme for Nemo File Manager
+ * =================================================================== */
+
+NemoDesktopWindow,
+NemoDesktopWindow *,
+window#desktop-window,
+window#desktop-window *,
+.nemo-desktop,
+.nemo-desktop * {
+    background-color: transparent;
+    background-image: none;
+}
+
+.nemo-desktop.nemo-canvas-item,
+.nautilus-desktop.nautilus-canvas-item {
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.nemo-window {
+    background-color: rgba(24, 24, 28, 0.94);
+    color: #ffffff;
+}
+
+.nemo-window menubar,
+.nemo-window .menubar {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: #ffffff;
+    padding: 2px 6px;
+}
+
+.nemo-window headerbar,
+.nemo-window .titlebar,
+.nemo-window .toolbar,
+.nemo-window .primary-toolbar,
+.nemo-window.maximized headerbar,
+.nemo-window.maximized .titlebar,
+.nemo-window.maximized .toolbar,
+.nemo-window.maximized .primary-toolbar {
+    background-color: rgba(18, 18, 22, 0.70);
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.01));
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    min-height: 40px;
+    padding: 0 6px;
+}
+
+.nemo-window .sidebar,
+.nemo-window placessidebar,
+.nemo-window placessidebar.sidebar,
+.nemo-window.maximized .sidebar,
+.nemo-window.maximized placessidebar,
+.nemo-window.maximized placessidebar.sidebar {
+    background-color: rgba(18, 18, 22, 0.75);
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    color: #ffffff;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nemo-window .nemo-window-pane,
+.nemo-window .view:not(.nemo-desktop),
+.nemo-window.maximized .nemo-window-pane,
+.nemo-window.maximized .view:not(.nemo-desktop) {
+    background-color: rgba(24, 24, 28, 0.94);
+    color: #ffffff;
+}
+
+.nemo-window .view:not(.nemo-desktop):selected,
+.nemo-window iconview:selected,
+.nemo-window treeview:selected,
+.nemo-canvas-item:selected {
+    background-color: #0078d4;
+    color: #ffffff;
+    border: 1px solid #60cdff;
+    border-radius: 4px;
+}
+
+.nemo-window .view:not(.nemo-desktop):hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.nemo-window notebook {
+    background-color: transparent;
+}

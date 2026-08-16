@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Windows11
+Comment=Windows 11 Acrylic theme for Cinnamon Desktop and GTK3/GTK4
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+Name=Windows11
+GtkTheme=Windows11
+IconTheme=Windows11-Icons
+MetacityTheme=Windows11
+CursorTheme=Windows11-Cursors
+ButtonLayout=:minimize,maximize,close

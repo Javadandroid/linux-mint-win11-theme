@@ -1,0 +1,509 @@
+/* ===================================================================
+ * Windows 11 Mica / Acrylic Dark Theme for Cinnamon Desktop (6.x)
+ * =================================================================== */
+
+stage {
+    font-family: "Segoe UI Variable Text", "Segoe UI", "Inter", "Ubuntu", sans-serif;
+    font-size: 10pt;
+    color: #ffffff;
+}
+
+/* -------------------------------------------------------------------
+ * 1. DESKTOP PANEL (TASKBAR)
+ * ------------------------------------------------------------------- */
+#panel,
+.panel-bottom,
+.panel-top,
+.panel-left,
+.panel-right {
+    background-color: rgba(18, 18, 22, 0.70);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.09);
+    background-gradient-end: rgba(255, 255, 255, 0.01);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 -4px 20px rgba(0, 0, 0, 0.4);
+    height: 48px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.panel-top {
+    border-top: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.panel-button {
+    -natural-hpadding: 6px;
+    -minimum-hpadding: 4px;
+    transition-duration: 150ms;
+    border-radius: 6px;
+    color: #ffffff;
+    margin: 3px 2px;
+}
+
+.panel-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.panel-button:active {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Applet labels & system tray */
+.applet-box {
+    padding: 0 6px;
+    color: #ffffff;
+    border-radius: 6px;
+    transition-duration: 150ms;
+}
+
+.applet-box:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.applet-box:active,
+.applet-box:checked {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.applet-label {
+    font-weight: normal;
+    color: #ffffff;
+}
+
+/* Corner bar (Show Desktop) */
+#corner-bar {
+    width: 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: transparent;
+}
+
+#corner-bar:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* -------------------------------------------------------------------
+ * 2. GROUPED WINDOW LIST (TASKBAR ICONS & ACTIVE INDICATORS)
+ * ------------------------------------------------------------------- */
+.grouped-window-list-item-box,
+.window-list-item-box {
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin: 3px 2px;
+    transition-duration: 150ms;
+    border-bottom: 3px solid transparent;
+}
+
+.grouped-window-list-item-box:hover,
+.window-list-item-box:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.grouped-window-list-item-box:active,
+.window-list-item-box:active {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Running / Focused window indicator */
+.grouped-window-list-item-box:checked,
+.grouped-window-list-item-box:focus,
+.grouped-window-list-item-box.active,
+.window-list-item-box:checked,
+.window-list-item-box:focus,
+.window-list-item-box.active {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-bottom: 3px solid #60cdff;
+    border-radius: 6px 6px 3px 3px;
+}
+
+.grouped-window-list-item-box.minimized,
+.window-list-item-box.minimized {
+    color: rgba(255, 255, 255, 0.6);
+    border-bottom: 3px solid rgba(96, 205, 255, 0.4);
+}
+
+.grouped-window-list-thumbnail-menu {
+    background-color: rgba(36, 36, 36, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    padding: 8px;
+}
+
+.grouped-window-list-thumbnail-menu .item-box {
+    border-radius: 8px;
+    padding: 6px;
+    margin: 4px;
+}
+
+.grouped-window-list-thumbnail-menu .item-box:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* -------------------------------------------------------------------
+ * 3. FLOATING START MENU (WINDOWS 11 STYLE)
+ * ------------------------------------------------------------------- */
+.menu {
+    min-width: 22em;
+    background-color: rgba(18, 18, 22, 0.70);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.09);
+    background-gradient-end: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 48px rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    padding: 14px;
+    margin: 8px 12px;
+}
+
+#menu-search-entry,
+#appmenu-search-entry {
+    min-height: 28px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    caret-color: #60cdff;
+    selection-background-color: #0078d4;
+    selected-color: #ffffff;
+    margin-bottom: 10px;
+}
+
+#menu-search-entry:focus,
+#appmenu-search-entry:focus {
+    background-color: rgba(255, 255, 255, 0.09);
+    border: 1px solid #60cdff;
+    box-shadow: 0 0 0 2px rgba(96, 205, 255, 0.3);
+}
+
+.menu-favorites-box {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 8px;
+    margin-right: 6px;
+}
+
+.menu-favorites-button,
+.menu-application-button {
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 2px 0;
+    transition-duration: 100ms;
+}
+
+.menu-favorites-button:hover,
+.menu-application-button:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.menu-favorites-button:active,
+.menu-application-button:active {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.menu-category-button {
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 2px 0;
+    transition-duration: 100ms;
+}
+
+.menu-category-button:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.menu-category-button-selected,
+.menu-selected-app-box {
+    background-color: #0078d4;
+    border-radius: 6px;
+    color: #ffffff;
+}
+
+/* -------------------------------------------------------------------
+ * 4. POPUP MENUS & QUICK SETTINGS (SOUND, NETWORK, POWER, CALENDAR)
+ * ------------------------------------------------------------------- */
+.popup-menu {
+    color: #ffffff;
+}
+
+.popup-menu-content {
+    padding: 10px;
+    background-color: rgba(36, 36, 36, 0.96);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    margin: 8px;
+}
+
+.popup-menu-item {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 2px 0;
+    transition-duration: 100ms;
+}
+
+.popup-menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.popup-menu-item:active,
+.popup-menu-item:selected {
+    background-color: #0078d4;
+    color: #ffffff;
+}
+
+.popup-separator-menu-item {
+    background-color: rgba(255, 255, 255, 0.08);
+    height: 1px;
+    margin: 6px 8px;
+}
+
+/* Modern Fluent Sliders */
+.popup-slider-menu-item,
+.slider,
+StSlider,
+.sound-player .slider,
+.sound-volume-slider,
+.power-slider,
+.brightness-slider,
+.popup-menu-item .slider {
+    height: 1.4em;
+    min-width: 14em;
+    -slider-height: 5px;
+    -slider-background-color: rgba(255, 255, 255, 0.18);
+    -slider-active-background-color: #60cdff;
+    -slider-border-color: transparent;
+    -slider-active-border-color: transparent;
+    -slider-border-width: 0;
+    -slider-handle-radius: 8px;
+}
+
+.popup-slider-menu-item {
+    min-height: 38px;
+    padding: 6px 12px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    margin: 4px 0;
+}
+
+/* -------------------------------------------------------------------
+ * 5. CALENDAR & DATE APPLET
+ * ------------------------------------------------------------------- */
+.calendar {
+    padding: 8px;
+}
+
+.calendar-month-header {
+    font-weight: bold;
+    color: #ffffff;
+    padding-bottom: 8px;
+}
+
+.calendar-day-base {
+    text-align: center;
+    border-radius: 6px;
+    padding: 4px;
+    margin: 2px;
+}
+
+.calendar-day-base:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.calendar-day-heading {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 8.5pt;
+}
+
+.calendar-today {
+    background-color: #0078d4;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.calendar-other-month-day {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* -------------------------------------------------------------------
+ * 6. ON-SCREEN DISPLAY (OSD) & NOTIFICATIONS
+ * ------------------------------------------------------------------- */
+.osd-window {
+    background-color: rgba(32, 32, 32, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    padding: 16px;
+    color: #ffffff;
+}
+
+.osd-window .level {
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.osd-window .level-bar {
+    border-radius: 3px;
+    background-color: #60cdff;
+}
+
+#notification {
+    width: 34em;
+    background-color: rgba(36, 36, 36, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    padding: 14px;
+    margin-from-right-edge-of-screen: 24px;
+    margin-from-top-edge-of-screen: 24px;
+    spacing-rows: 10px;
+    spacing-columns: 10px;
+    color: #ffffff;
+}
+
+#notification.multi-line-notification {
+    padding-bottom: 14px;
+    color: #ffffff;
+}
+
+#notification-body {
+    spacing: 6px;
+}
+
+#notification-actions {
+    spacing: 12px;
+}
+
+.notification-applet-popup {
+    background-color: rgba(36, 36, 36, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    padding: 12px;
+    color: #ffffff;
+}
+
+.notification-button {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 6px 14px;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.notification-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.notification-button:active {
+    background-color: #0078d4;
+}
+
+/* -------------------------------------------------------------------
+ * 7. WINDOW SWITCHER (ALT+TAB) & EXPO / OVERVIEW
+ * ------------------------------------------------------------------- */
+.switcher-list {
+    background-color: rgba(32, 32, 32, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7);
+    padding: 14px;
+}
+
+.switcher-list .item-box {
+    border-radius: 10px;
+    padding: 8px;
+    margin: 4px;
+    border: 1px solid transparent;
+}
+
+.switcher-list .item-box:selected {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #60cdff;
+}
+
+/* -------------------------------------------------------------------
+ * 8. MODAL DIALOGS & RUN DIALOG (ALT+F2)
+ * ------------------------------------------------------------------- */
+.modal-dialog {
+    background-color: rgba(32, 32, 32, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75);
+    padding: 16px;
+    color: #ffffff;
+}
+
+.run-dialog-entry,
+.prompt-dialog-password-entry {
+    min-height: 26px;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.run-dialog-entry:focus,
+.prompt-dialog-password-entry:focus {
+    border-color: #60cdff;
+    box-shadow: 0 0 0 2px rgba(96, 205, 255, 0.3);
+}
+
+.dialog-button {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.dialog-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dialog-button:active,
+.dialog-button:default {
+    background-color: #0078d4;
+    border-color: #0078d4;
+    color: #ffffff;
+}
+
+/* -------------------------------------------------------------------
+ * 9. SCROLLBARS & TOOLTIPS
+ * ------------------------------------------------------------------- */
+StScrollBar {
+    padding: 2px;
+}
+
+StScrollBar StBin#trough {
+    background-color: transparent;
+}
+
+StScrollBar StButton#vhandle,
+StScrollBar StButton#hhandle {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+}
+
+StScrollBar StButton#vhandle:hover,
+StScrollBar StButton#hhandle:hover {
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+#Tooltip {
+    background-color: rgba(36, 36, 36, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 4px 8px;
+    color: #ffffff;
+    font-size: 9pt;
+}

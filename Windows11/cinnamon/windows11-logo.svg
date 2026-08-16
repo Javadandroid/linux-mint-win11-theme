@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="win11_tl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00a4ef" />
+      <stop offset="100%" stop-color="#0078d4" />
+    </linearGradient>
+    <linearGradient id="win11_tr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2bb8ff" />
+      <stop offset="100%" stop-color="#0086e6" />
+    </linearGradient>
+    <linearGradient id="win11_bl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0078d4" />
+      <stop offset="100%" stop-color="#005a9e" />
+    </linearGradient>
+    <linearGradient id="win11_br" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0086e6" />
+      <stop offset="100%" stop-color="#0067b8" />
+    </linearGradient>
+  </defs>
+  <!-- Top Left Pane -->
+  <rect x="5" y="5" width="17" height="17" rx="1.5" fill="url(#win11_tl)" />
+  <!-- Top Right Pane -->
+  <rect x="26" y="5" width="17" height="17" rx="1.5" fill="url(#win11_tr)" />
+  <!-- Bottom Left Pane -->
+  <rect x="5" y="26" width="17" height="17" rx="1.5" fill="url(#win11_bl)" />
+  <!-- Bottom Right Pane -->
+  <rect x="26" y="26" width="17" height="17" rx="1.5" fill="url(#win11_br)" />
+</svg>
