@@ -2,5 +2,6 @@ Default/
 .agents/
 backups/
 Windows11-Light/
+THEME_KNOWLEDGE_BASE.md
 __pycache__/
 *.pyc
