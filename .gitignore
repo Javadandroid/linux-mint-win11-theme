@@ -2,3 +2,5 @@ Default/
 .agents/
 backups/
 Windows11-Light/
+__pycache__/
+*.pyc

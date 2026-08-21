@@ -16,12 +16,18 @@ stage {
 .panel-top,
 .panel-left,
 .panel-right {
-    background-color: rgba(18, 18, 22, 0.70);
+    /* Fluent Acrylic Layer 4: Translucent Base Tint */
+    background-color: rgba(22, 22, 26, 0.45);
+    /* Fluent Acrylic Layer 3: Vertical Luminance / Specular Gradient */
     background-gradient-direction: vertical;
-    background-gradient-start: rgba(255, 255, 255, 0.09);
-    background-gradient-end: rgba(255, 255, 255, 0.01);
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    /* Fluent Acrylic Layer 5: Tiled Micro-Noise Frosted Texture */
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    /* Specular Top Highlight & Subsurface Depth Glow */
     border-top: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 -4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), inset 0 0 16px 0 rgba(255, 255, 255, 0.02), 0 -4px 20px rgba(0, 0, 0, 0.45);
     height: 48px;
     font-weight: normal;
     color: #ffffff;
@@ -29,8 +35,8 @@ stage {
 
 .panel-top {
     border-top: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 4px 20px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 16px 0 rgba(255, 255, 255, 0.02), 0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 .panel-button {
@@ -125,10 +131,15 @@ stage {
 }
 
 .grouped-window-list-thumbnail-menu {
-    background-color: rgba(36, 36, 36, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(22, 22, 26, 0.55);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 36px rgba(0, 0, 0, 0.65);
     padding: 8px;
 }
 
@@ -147,13 +158,15 @@ stage {
  * ------------------------------------------------------------------- */
 .menu {
     min-width: 22em;
-    background-color: rgba(18, 18, 22, 0.70);
+    background-color: rgba(22, 22, 26, 0.55);
     background-gradient-direction: vertical;
-    background-gradient-start: rgba(255, 255, 255, 0.09);
-    background-gradient-end: rgba(255, 255, 255, 0.01);
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 14px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 48px rgba(0, 0, 0, 0.65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 16px rgba(255, 255, 255, 0.02), 0 20px 48px rgba(0, 0, 0, 0.65);
     color: #ffffff;
     padding: 14px;
     margin: 8px 12px;
@@ -232,19 +245,24 @@ stage {
 }
 
 .popup-menu-content {
-    padding: 10px;
-    background-color: rgba(36, 36, 36, 0.96);
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
-    margin: 8px;
+    padding: 6px 4px;
+    background-color: rgba(22, 22, 26, 0.55);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 16px rgba(255, 255, 255, 0.02), 0 16px 36px rgba(0, 0, 0, 0.65);
+    margin: 4px;
 }
 
 .popup-menu-item {
-    padding: 8px 12px;
-    border-radius: 6px;
-    margin: 2px 0;
-    transition-duration: 100ms;
+    padding: 3px 8px;
+    border-radius: 5px;
+    margin: 1px 2px;
+    transition-duration: 80ms;
 }
 
 .popup-menu-item:hover {
@@ -260,7 +278,7 @@ stage {
 .popup-separator-menu-item {
     background-color: rgba(255, 255, 255, 0.08);
     height: 1px;
-    margin: 6px 8px;
+    margin: 3px 6px;
 }
 
 /* Modern Fluent Sliders */
@@ -335,10 +353,15 @@ StSlider,
  * 6. ON-SCREEN DISPLAY (OSD) & NOTIFICATIONS
  * ------------------------------------------------------------------- */
 .osd-window {
-    background-color: rgba(32, 32, 32, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(22, 22, 26, 0.55);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 36px rgba(0, 0, 0, 0.65);
     padding: 16px;
     color: #ffffff;
 }
@@ -356,10 +379,15 @@ StSlider,
 
 #notification {
     width: 34em;
-    background-color: rgba(36, 36, 36, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(22, 22, 26, 0.55);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 16px rgba(255, 255, 255, 0.02), 0 16px 36px rgba(0, 0, 0, 0.65);
     padding: 14px;
     margin-from-right-edge-of-screen: 24px;
     margin-from-top-edge-of-screen: 24px;
@@ -382,10 +410,15 @@ StSlider,
 }
 
 .notification-applet-popup {
-    background-color: rgba(36, 36, 36, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(22, 22, 26, 0.55);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 36px rgba(0, 0, 0, 0.65);
     padding: 12px;
     color: #ffffff;
 }
@@ -410,10 +443,15 @@ StSlider,
  * 7. WINDOW SWITCHER (ALT+TAB) & EXPO / OVERVIEW
  * ------------------------------------------------------------------- */
 .switcher-list {
-    background-color: rgba(32, 32, 32, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(22, 22, 26, 0.55);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 14px;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 16px rgba(255, 255, 255, 0.02), 0 20px 48px rgba(0, 0, 0, 0.7);
     padding: 14px;
 }
 
@@ -433,10 +471,15 @@ StSlider,
  * 8. MODAL DIALOGS & RUN DIALOG (ALT+F2)
  * ------------------------------------------------------------------- */
 .modal-dialog {
-    background-color: rgba(32, 32, 32, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: rgba(22, 22, 26, 0.55);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.12);
+    background-gradient-end: rgba(255, 255, 255, 0.02);
+    background-image: url("acrylic-noise.png");
+    background-repeat: repeat;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 14px;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 16px rgba(255, 255, 255, 0.02), 0 20px 48px rgba(0, 0, 0, 0.75);
     padding: 16px;
     color: #ffffff;
 }

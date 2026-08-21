@@ -1,41 +1,45 @@
 #!/usr/bin/env python3
 # ===================================================================
-# Windows 11 Acrylic Theme Installer for Cinnamon (Debian 13)
+# Windows 11 Fluent Acrylic Theme Installer for Cinnamon Desktop (Linux Mint)
 # ===================================================================
 import os
 import sys
 import glob
 import json
 import shutil
+import argparse
 import subprocess
+import urllib.request
 
 USER_HOME = os.path.expanduser("~")
 THEMES_DIR = os.path.join(USER_HOME, ".themes")
 ICONS_DIR = os.path.join(USER_HOME, ".icons")
-
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
-if os.path.basename(SCRIPT_DIR) == "Windows11":
-    WIN11_SRC = SCRIPT_DIR
-else:
-    WIN11_SRC = os.path.join(SCRIPT_DIR, "Windows11")
 
-def install_user():
-    print("[*] Installing Windows 11 Theme for current user...")
+WIN11_SRC = os.path.join(SCRIPT_DIR, "Windows11")
+BACKUP_DIR = os.path.join(SCRIPT_DIR, "backups")
+
+def install_theme(theme_name="Windows11", mode="dark"):
+    print(f"[*] Installing theme '{theme_name}' ({mode.upper()} mode) for current user...")
     os.makedirs(THEMES_DIR, exist_ok=True)
     os.makedirs(ICONS_DIR, exist_ok=True)
 
     dest_theme = os.path.join(THEMES_DIR, "Windows11")
     dest_icons = os.path.join(ICONS_DIR, "Windows11-Icons")
-    dest_cursors_dark = os.path.join(ICONS_DIR, "Windows11-Cursors")
-    dest_cursors_light = os.path.join(ICONS_DIR, "Windows11-Light-Cursors")
+    dest_cursors = os.path.join(ICONS_DIR, "Windows11-Cursors")
 
-    # Copy Theme
+    # 1. Copy Windows 11 Theme
     if os.path.exists(dest_theme):
         shutil.rmtree(dest_theme)
-    shutil.copytree(WIN11_SRC, dest_theme, ignore=shutil.ignore_patterns("icons", "cursors", "cursors-light", "install.py"))
+    shutil.copytree(WIN11_SRC, dest_theme, ignore=shutil.ignore_patterns("icons", "icons.tar.xz", "cursors", "install.py", "wallpapers"))
     print(f" [+] Theme installed to {dest_theme}")
 
-    # Install Icons
+    # Ensure acrylic noise texture is present
+    noise_src = os.path.join(WIN11_SRC, "cinnamon", "acrylic-noise.png")
+    if os.path.exists(noise_src):
+        shutil.copy2(noise_src, os.path.join(dest_theme, "cinnamon", "acrylic-noise.png"))
+
+    # 2. Install Icons
     if os.path.exists(dest_icons):
         shutil.rmtree(dest_icons)
     os.makedirs(dest_icons, exist_ok=True)
@@ -47,36 +51,33 @@ def install_user():
     subprocess.run(["gtk-update-icon-cache", "-f", "-t", dest_icons], stderr=subprocess.DEVNULL)
     print(f" [+] Icons installed to {dest_icons}")
 
-    # Copy Dark Cursors
-    if os.path.exists(dest_cursors_dark):
-        shutil.rmtree(dest_cursors_dark)
-    shutil.copytree(os.path.join(WIN11_SRC, "cursors"), dest_cursors_dark, symlinks=True)
-    print(f" [+] Dark Cursors installed to {dest_cursors_dark}")
+    # 3. Copy Cursors
+    if os.path.exists(dest_cursors):
+        shutil.rmtree(dest_cursors)
+    shutil.copytree(os.path.join(WIN11_SRC, "cursors"), dest_cursors, symlinks=True)
+    print(f" [+] Cursors installed to {dest_cursors}")
 
-    # Copy Light Cursors
-    if os.path.exists(os.path.join(WIN11_SRC, "cursors-light")):
-        if os.path.exists(dest_cursors_light):
-            shutil.rmtree(dest_cursors_light)
-        shutil.copytree(os.path.join(WIN11_SRC, "cursors-light"), dest_cursors_light, symlinks=True)
-        print(f" [+] Light Cursors installed to {dest_cursors_light}")
+    apply_windows11_settings(mode)
 
-def apply_cinnamon_settings(mode="dark"):
-    cursor_name = "Windows11-Light-Cursors" if mode == "light" else "Windows11-Cursors"
-    wp_name = "win11_light_bloom.png" if mode == "light" else "win11_dark_bloom.png"
-    
+def apply_windows11_settings(mode="dark"):
+    gtk_name = "Windows11"
+    cinnamon_theme = "Windows11"
+    icon_name = "Windows11-Icons"
+    cursor_name = "Windows11-Cursors"
+    wp_name = "win11_dark_bloom.png"
+    bk_folder_name = "w11bk"
+
     print(f"[*] Applying Windows 11 ({mode.upper()} mode) configuration to Cinnamon Desktop...")
-    
-    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "gtk-theme", "Windows11"], stderr=subprocess.DEVNULL)
-    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.wm.preferences", "theme", "Windows11"], stderr=subprocess.DEVNULL)
-    subprocess.run(["gsettings", "set", "org.cinnamon.theme", "name", "Windows11"], stderr=subprocess.DEVNULL)
-    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "icon-theme", "Windows11-Icons"], stderr=subprocess.DEVNULL)
-    
-    # Refresh cursor theme
-    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "cursor-theme", "Adwaita"], stderr=subprocess.DEVNULL)
+
+    # GSettings for Themes
+    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "gtk-theme", gtk_name], stderr=subprocess.DEVNULL)
+    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.wm.preferences", "theme", gtk_name], stderr=subprocess.DEVNULL)
+    subprocess.run(["gsettings", "set", "org.cinnamon.theme", "name", cinnamon_theme], stderr=subprocess.DEVNULL)
+    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "icon-theme", icon_name], stderr=subprocess.DEVNULL)
     subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "cursor-theme", cursor_name], stderr=subprocess.DEVNULL)
     subprocess.run(["gsettings", "set", "org.cinnamon", "app-menu-icon-name", "windows11-logo"], stderr=subprocess.DEVNULL)
 
-    # Configure Cinnamon Start Menu Applet Icon
+    # Cinnamon Menu Applet Icon
     win11_logo_path = os.path.join(THEMES_DIR, "Windows11", "cinnamon", "windows11-logo.svg")
     for menu_cfg in glob.glob(os.path.expanduser("~/.config/cinnamon/spices/menu@cinnamon.org/*.json")):
         try:
@@ -91,15 +92,62 @@ def apply_cinnamon_settings(mode="dark"):
         except Exception:
             pass
 
-    # Setup Windows 11 Wallpapers Collection (w11bk) and 3-minute Slideshow
-    user_pictures_dir = os.path.expanduser("~/Pictures")
-    user_w11bk = os.path.join(user_pictures_dir, "w11bk")
-    src_w11bk = os.path.join(WIN11_SRC, "wallpapers", "w11bk")
-    os.makedirs(user_pictures_dir, exist_ok=True)
-    if os.path.exists(src_w11bk):
-        shutil.copytree(src_w11bk, user_w11bk, dirs_exist_ok=True)
+    # Hardware GLSL Blur Pipeline Configuration (BlurCinnamon)
+    try:
+        ext_dir = os.path.expanduser("~/.local/share/cinnamon/extensions")
+        blur_dir = os.path.join(ext_dir, "BlurCinnamon@klangman")
+        if not os.path.exists(blur_dir):
+            os.makedirs(ext_dir, exist_ok=True)
+            zip_path = "/tmp/BlurCinnamon.zip"
+            urllib.request.urlretrieve("https://cinnamon-spices.linuxmint.com/files/extensions/BlurCinnamon@klangman.zip", zip_path)
+            subprocess.run(["unzip", "-q", "-o", zip_path, "-d", ext_dir], check=True)
 
-    # Register w11bk in Cinnamon Backgrounds Settings app (user-folders.lst)
+        subprocess.run(["gsettings", "set", "org.cinnamon", "enabled-extensions", "['BlurCinnamon@klangman']"], stderr=subprocess.DEVNULL)
+
+        cfg_path = os.path.expanduser("~/.config/cinnamon/spices/BlurCinnamon@klangman/BlurCinnamon@klangman.json")
+        if os.path.exists(cfg_path):
+            with open(cfg_path, "r") as f:
+                data = json.load(f)
+            def set_val(k, v):
+                if k in data and isinstance(data[k], dict) and "value" in data[k]:
+                    data[k]["value"] = v
+                else:
+                    data[k] = v
+
+            # Panels & Popups (Dual Kawase, 0% CPU lag)
+            set_val("enable-panels-effects", True)
+            set_val("allow-transparent-color-panels", True)
+            set_val("panels-blurType", 8)
+            set_val("panels-radius", 8)
+            set_val("panels-saturation", 130)
+            set_val("panels-opacity", 45)
+
+            set_val("popup-panel-menu-effects", True)
+            set_val("popup-applet-menu-effects", True)
+            set_val("popup-title-menu-effects", True)
+            set_val("allow-transparent-color-popup", True)
+            set_val("popup-blurType", 8)
+            set_val("popup-radius", 10)
+            set_val("popup-saturation", 130)
+            set_val("popup-opacity", 45)
+
+            set_val("enable-window-effects", False)
+            set_val("windows-titlebar-blur", False)
+
+            with open(cfg_path, "w") as f:
+                json.dump(data, f, indent=4)
+    except Exception as e:
+        print(f" [!] Note on blur configuration: {e}")
+
+    # Copy Wallpapers & configure 3-Minute Slideshow
+    user_pictures_dir = os.path.expanduser("~/Pictures")
+    user_bk = os.path.join(user_pictures_dir, bk_folder_name)
+    src_bk = os.path.join(WIN11_SRC, "wallpapers", bk_folder_name)
+    os.makedirs(user_pictures_dir, exist_ok=True)
+    if os.path.exists(src_bk):
+        shutil.copytree(src_bk, user_bk, dirs_exist_ok=True)
+
+    # Register in Cinnamon Backgrounds Settings app
     cinnamon_bg_config = os.path.expanduser("~/.config/cinnamon/backgrounds")
     os.makedirs(cinnamon_bg_config, exist_ok=True)
     user_folders_file = os.path.join(cinnamon_bg_config, "user-folders.lst")
@@ -107,26 +155,24 @@ def apply_cinnamon_settings(mode="dark"):
     if os.path.exists(user_folders_file):
         with open(user_folders_file, "r") as f:
             existing_folders = {line.strip() for line in f if line.strip()}
-    existing_folders.add(user_w11bk)
+    existing_folders.add(user_bk)
     with open(user_folders_file, "w") as f:
         f.write("\n".join(sorted(existing_folders)) + "\n")
 
-    # Configure Wallpaper & 3-Minute Slideshow in Cinnamon
-    first_wp = os.path.join(user_w11bk, "01_win11_sapphire_blue.png")
+    # Set initial Wallpaper
+    first_wp = os.path.join(user_bk, "01_win11_sapphire_blue.png")
     wp_uri = f"file://{first_wp}" if os.path.exists(first_wp) else f"file://{os.path.join(WIN11_SRC, 'wallpapers', wp_name)}"
     subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background", "picture-uri", wp_uri], stderr=subprocess.DEVNULL)
     subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background", "picture-options", "zoom"], stderr=subprocess.DEVNULL)
     subprocess.run(["gsettings", "set", "org.gnome.desktop.background", "picture-uri", wp_uri], stderr=subprocess.DEVNULL)
     subprocess.run(["gsettings", "set", "org.gnome.desktop.background", "picture-uri-dark", wp_uri], stderr=subprocess.DEVNULL)
-    subprocess.run(["gsettings", "set", "org.gnome.desktop.background", "picture-options", "zoom"], stderr=subprocess.DEVNULL)
 
-    # Enable 3-Minute Slideshow from w11bk folder
-    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background.slideshow", "image-source", f"directory://{user_w11bk}"], stderr=subprocess.DEVNULL)
+    # Enable 3-Minute Slideshow
+    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background.slideshow", "image-source", f"directory://{user_bk}"], stderr=subprocess.DEVNULL)
     subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background.slideshow", "delay", "3"], stderr=subprocess.DEVNULL)
-    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background.slideshow", "random-order", "false"], stderr=subprocess.DEVNULL)
     subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background.slideshow", "slideshow-enabled", "true"], stderr=subprocess.DEVNULL)
 
-    # Configure Gnome Terminal Windows 11 Acrylic styling & transparency
+    # Terminal transparency
     try:
         prof_res = subprocess.run(["gsettings", "get", "org.gnome.Terminal.ProfilesList", "default"], capture_output=True, text=True)
         if prof_res.returncode == 0:
@@ -141,7 +187,7 @@ def apply_cinnamon_settings(mode="dark"):
     except Exception:
         pass
 
-    # Ensure nemo-desktop autostarts on login and is currently active
+    # Ensure nemo-desktop autostarts
     autostart_dir = os.path.expanduser("~/.config/autostart")
     os.makedirs(autostart_dir, exist_ok=True)
     autostart_file = os.path.join(autostart_dir, "nemo-autostart.desktop")
@@ -152,22 +198,43 @@ def apply_cinnamon_settings(mode="dark"):
     subprocess.Popen(["nemo-desktop"], stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
     subprocess.run(["dbus-send", "--session", "--dest=org.Cinnamon", "--type=method_call", "/org/Cinnamon", "org.Cinnamon.ReloadTheme"], stderr=subprocess.DEVNULL)
 
-    print(f" [✓] Windows 11 Theme successfully applied ({cursor_name} & {wp_name})!")
+    print(" [✓] Windows 11 Fluent Acrylic Theme successfully applied!")
+
+def restore_backup():
+    restore_script = os.path.join(BACKUP_DIR, "restore_backup.py")
+    if os.path.exists(restore_script):
+        subprocess.run([sys.executable, restore_script])
+    else:
+        print("[*] Restoring default Mint desktop theme...")
+        subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "gtk-theme", "Mint-Y-Dark"], stderr=subprocess.DEVNULL)
+        subprocess.run(["gsettings", "set", "org.cinnamon.desktop.wm.preferences", "theme", "Mint-Y-Dark"], stderr=subprocess.DEVNULL)
+        subprocess.run(["gsettings", "set", "org.cinnamon.theme", "name", "Mint-Y-Dark"], stderr=subprocess.DEVNULL)
+        subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "icon-theme", "Mint-Y-Dark"], stderr=subprocess.DEVNULL)
+        subprocess.run(["gsettings", "set", "org.cinnamon.desktop.interface", "cursor-theme", "DMZ-White"], stderr=subprocess.DEVNULL)
+        subprocess.run(["gsettings", "set", "org.cinnamon.desktop.background.slideshow", "slideshow-enabled", "false"], stderr=subprocess.DEVNULL)
+        subprocess.run(["dbus-send", "--session", "--dest=org.Cinnamon", "--type=method_call", "/org/Cinnamon", "org.Cinnamon.ReloadTheme"], stderr=subprocess.DEVNULL)
+        print(" [✓] Restored default desktop theme.")
 
 def uninstall():
-    print("[*] Uninstalling Windows 11 Theme...")
+    print("[*] Uninstalling Windows 11 theme files...")
     shutil.rmtree(os.path.join(THEMES_DIR, "Windows11"), ignore_errors=True)
     shutil.rmtree(os.path.join(ICONS_DIR, "Windows11-Icons"), ignore_errors=True)
     shutil.rmtree(os.path.join(ICONS_DIR, "Windows11-Cursors"), ignore_errors=True)
-    shutil.rmtree(os.path.join(ICONS_DIR, "Windows11-Light-Cursors"), ignore_errors=True)
+    restore_backup()
     print(" [✓] Uninstalled successfully.")
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--uninstall":
+    parser = argparse.ArgumentParser(description="Windows 11 Theme Installer for Cinnamon Desktop")
+    parser.add_argument("--light", action="store_true", help="Apply light mode")
+    parser.add_argument("--uninstall", action="store_true", help="Uninstall theme files")
+    parser.add_argument("--restore-backup", action="store_true", help="Restore default theme")
+
+    args, unknown = parser.parse_known_args()
+
+    if args.restore_backup or "--restore-backup" in sys.argv:
+        restore_backup()
+    elif args.uninstall or "--uninstall" in sys.argv:
         uninstall()
-    elif len(sys.argv) > 1 and sys.argv[1] == "--light":
-        install_user()
-        apply_cinnamon_settings("light")
     else:
-        install_user()
-        apply_cinnamon_settings("dark")
+        mode = "light" if args.light or "--light" in sys.argv else "dark"
+        install_theme("Windows11", mode)

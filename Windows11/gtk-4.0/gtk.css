@@ -1083,13 +1083,13 @@ headerbar,
   border-width: 0 0 1px;
   border-style: solid;
   border-radius: 0;
-  border-color: #18181b;
+  border-color: rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.87);
-  background-color: #222226;
-  box-shadow: inset 0 1px #373737; }
+  background-color: rgba(30, 30, 36, 0.72);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.16); }
   .csd headerbar, .csd .titlebar:not(headerbar) {
-    background-color: #222226;
-    border-color: #18181b; }
+    background-color: rgba(30, 30, 36, 0.72);
+    border-color: rgba(255, 255, 255, 0.08); }
   headerbar:backdrop,
   .titlebar:backdrop:not(headerbar) {
     color: rgba(255, 255, 255, 0.47); }
